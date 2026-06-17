@@ -1,0 +1,3 @@
+# NaukriNova Logo Placeholder
+# Replace this with your actual logo.png file
+# Recommended size: 40x40px or 50x50px

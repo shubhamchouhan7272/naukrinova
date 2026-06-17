@@ -1,0 +1,27 @@
+{% extends "admin/change_form.html" %}
+{% load i18n %}
+{% load static %}
+
+{% block submit_buttons_bottom %}
+  {{ block.super }}
+  {% if original %}
+  <div class="submit-row nn-preview-row">
+    <a href="{{ preview_url }}" target="_blank" class="button nn-preview-button">
+      Preview Job Post
+    </a>
+    <span id="autosave-status"></span>
+  </div>
+  {% endif %}
+
+  <div class="nn-tab-progress-wrap">
+    <strong>Form Progress:</strong>
+    <span id="tab-progress">Calculating...</span>
+  </div>
+{% endblock %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'admin/css/custom_admin.css' %}">
+  <script src="{% static 'admin/js/autosave.js' %}" defer></script>
+  <script src="{% static 'admin/js/tab_validator.js' %}" defer></script>
+{% endblock %}

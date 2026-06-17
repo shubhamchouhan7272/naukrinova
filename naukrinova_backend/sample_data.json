@@ -1,0 +1,56 @@
+[
+  {
+    "model": "jobs.job",
+    "pk": 1,
+    "fields": {
+      "title": "SSC CGL 2026 Tier 1",
+      "department": "SSC",
+      "location": "All India",
+      "qualification": "graduate",
+      "last_date": "2026-05-21",
+      "apply_link": "https://ssc.nic.in",
+      "notification_pdf": "https://ssc.nic.in/pdf/notification.pdf",
+      "created_at": "2026-04-14T10:00:00Z"
+    }
+  },
+  {
+    "model": "jobs.job",
+    "pk": 2,
+    "fields": {
+      "title": "IBPS PO 2026",
+      "department": "Banking",
+      "location": "All India",
+      "qualification": "graduate",
+      "last_date": "2026-05-28",
+      "apply_link": "https://ibps.in",
+      "notification_pdf": "https://ibps.in/pdf/po.pdf",
+      "created_at": "2026-04-15T10:00:00Z"
+    }
+  },
+  {
+    "model": "admitcards.admitcard",
+    "pk": 1,
+    "fields": {
+      "exam_name": "SSC CGL Tier 1 Admit Card",
+      "date": "2026-05-21",
+      "status": "available",
+      "download_link": "https://ssc.nic.in/admit/ssc-cgl-tier1"
+    }
+  },
+  {
+    "model": "results.result",
+    "pk": 1,
+    "fields": {
+      "title": "SSC CHSL 2025 Result",
+      "category": "SSC",
+      "organization": "Staff Selection Commission",
+      "release_date": "2026-04-10",
+      "pdf_link": "https://ssc.nic.in/results/chsl-2025.pdf",
+      "result_type": "declared",
+      "official_link": "https://ssc.nic.in/results/chsl-2025.pdf",
+      "cutoff_link": null,
+      "total_posts": null,
+      "status": "declared"
+    }
+  }
+]

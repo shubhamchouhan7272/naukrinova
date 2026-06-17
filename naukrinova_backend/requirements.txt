@@ -1,0 +1,11 @@
+Django==4.1.13
+djangorestframework==3.14.0
+django-cors-headers==4.0.0
+django-filter==23.2
+django-jazzmin==2.6.0
+django-ckeditor-5==0.2.12
+django-storages==1.14
+bleach==6.1.0
+tinycss2==1.2.1
+Pillow==10.3.0
+django-admin-sortable2==2.1.10

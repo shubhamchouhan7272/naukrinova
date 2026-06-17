@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin NaukriNova</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .nn-rich-content { color: #334155; font-size: 15px; line-height: 1.75; }
+      .nn-rich-content > * + * { margin-top: 1rem; }
+      .nn-rich-content p { margin: 0; }
+      .nn-rich-content h2,
+      .nn-rich-content h3,
+      .nn-rich-content h4 { margin: 1rem 0 0.5rem; color: #020617; font-weight: 800; }
+      .nn-rich-content strong,
+      .nn-rich-content b { color: #020617; font-weight: 800; }
+      .nn-rich-content ul { list-style: disc; padding-left: 1.5rem; margin: 1rem 0; }
+      .nn-rich-content ol { list-style: decimal; padding-left: 1.5rem; margin: 1rem 0; }
+      .nn-rich-content li + li { margin-top: 0.5rem; }
+      .nn-rich-content figure { max-width: 100%; overflow-x: auto; margin: 1rem 0; }
+      .nn-rich-content figure.table { border: 1px solid #e2e8f0; border-radius: 0.5rem; }
+      .nn-rich-content table { min-width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+      .nn-rich-content th { background: #f1f5f9; color: #475569; text-align: left; font-size: 0.75rem; text-transform: uppercase; }
+      .nn-rich-content th,
+      .nn-rich-content td { border: 1px solid #e2e8f0; padding: 0.75rem 1rem; vertical-align: top; }
+      .nn-rich-content tbody tr:nth-child(even) { background: #f8fafc; }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-950">
+    <main class="mx-auto max-w-5xl px-4 py-8">
+      <section class="mb-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+        <p class="mb-2 text-sm font-bold uppercase text-blue-700">
+          {{ job.organization_name|default:job.department }}
+        </p>
+        <h1 class="text-3xl font-black">{{ job.title }}</h1>
+        <div class="mt-4 flex flex-wrap gap-2 text-sm font-semibold text-slate-700">
+          <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+            {{ job.location }}
+          </span>
+          <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+            {{ job.get_qualification_display }}
+          </span>
+          {% if job.total_posts %}
+          <span class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+            {{ job.total_posts }}
+          </span>
+          {% endif %}
+        </div>
+      </section>
+
+      {% if job.summary %}
+      <section class="mb-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-xl font-bold">Short Information</h2>
+        <div class="nn-rich-content">{{ job.summary|safe }}</div>
+      </section>
+      {% endif %}
+
+      <section class="mb-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-xl font-bold">Important Dates</h2>
+        <div class="overflow-hidden rounded-lg border border-slate-200">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-100 text-left text-xs font-bold uppercase text-slate-600">
+              <tr>
+                <th class="px-4 py-3">Event</th>
+                <th class="px-4 py-3">Date</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 bg-white">
+              {% if job.application_start_date %}
+              <tr>
+                <td class="px-4 py-3 font-semibold">Application Start Date</td>
+                <td class="px-4 py-3">{{ job.application_start_date|date:"j F Y" }}</td>
+              </tr>
+              {% endif %}
+              <tr>
+                <td class="px-4 py-3 font-semibold">Last Date</td>
+                <td class="px-4 py-3">{{ job.last_date|date:"j F Y" }}</td>
+              </tr>
+              {% if job.fee_payment_last_date %}
+              <tr>
+                <td class="px-4 py-3 font-semibold">Fee Payment Last Date</td>
+                <td class="px-4 py-3">{{ job.fee_payment_last_date|date:"j F Y" }}</td>
+              </tr>
+              {% endif %}
+              {% if job.exam_date %}
+              <tr>
+                <td class="px-4 py-3 font-semibold">Exam Date</td>
+                <td class="px-4 py-3">{{ job.exam_date|date:"j F Y" }}</td>
+              </tr>
+              {% endif %}
+              {% if job.admit_card_date %}
+              <tr>
+                <td class="px-4 py-3 font-semibold">Admit Card</td>
+                <td class="px-4 py-3">{{ job.admit_card_date|date:"j F Y" }}</td>
+              </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {% with rows=job.vacancy_table.all %}
+      {% if rows %}
+      {% with columns=job.selected_vacancy_columns %}
+      {% if columns %}
+      <section class="mb-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-xl font-bold">Vacancy Details</h2>
+        <div class="overflow-hidden rounded-lg border border-slate-200">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-100 text-left text-xs font-bold uppercase text-slate-600">
+              <tr>
+                {% if "post_name" in columns %}
+                <th class="px-4 py-3">Post Name</th>
+                {% endif %}
+                {% if "category" in columns %}
+                <th class="px-4 py-3">Category</th>
+                {% endif %}
+                {% if "number_of_posts" in columns %}
+                <th class="px-4 py-3">No. of Post</th>
+                {% endif %}
+                {% if "ur" in columns %}
+                <th class="px-4 py-3">UR</th>
+                {% endif %}
+                {% if "obc" in columns %}
+                <th class="px-4 py-3">OBC</th>
+                {% endif %}
+                {% if "sc" in columns %}
+                <th class="px-4 py-3">SC</th>
+                {% endif %}
+                {% if "st" in columns %}
+                <th class="px-4 py-3">ST</th>
+                {% endif %}
+                {% if "ews" in columns %}
+                <th class="px-4 py-3">EWS</th>
+                {% endif %}
+                {% if "ph" in columns %}
+                <th class="px-4 py-3">PH/PWD</th>
+                {% endif %}
+                {% if "salary" in columns %}
+                <th class="px-4 py-3">Salary</th>
+                {% endif %}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 bg-white">
+              {% for row in rows %}
+              <tr>
+                {% if "post_name" in columns %}
+                <td class="px-4 py-3 font-semibold">{{ row.post_name|default:"-" }}</td>
+                {% endif %}
+                {% if "category" in columns %}
+                <td class="px-4 py-3">{{ row.category|default:"-" }}</td>
+                {% endif %}
+                {% if "number_of_posts" in columns %}
+                <td class="px-4 py-3">{{ row.number_of_posts|default:"-" }}</td>
+                {% endif %}
+                {% if "ur" in columns %}
+                <td class="px-4 py-3">{{ row.ur|default:"-" }}</td>
+                {% endif %}
+                {% if "obc" in columns %}
+                <td class="px-4 py-3">{{ row.obc|default:"-" }}</td>
+                {% endif %}
+                {% if "sc" in columns %}
+                <td class="px-4 py-3">{{ row.sc|default:"-" }}</td>
+                {% endif %}
+                {% if "st" in columns %}
+                <td class="px-4 py-3">{{ row.st|default:"-" }}</td>
+                {% endif %}
+                {% if "ews" in columns %}
+                <td class="px-4 py-3">{{ row.ews|default:"-" }}</td>
+                {% endif %}
+                {% if "ph" in columns %}
+                <td class="px-4 py-3">{{ row.ph|default:"-" }}</td>
+                {% endif %}
+                {% if "salary" in columns %}
+                <td class="px-4 py-3">{{ row.salary|default:"-" }}</td>
+                {% endif %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      {% endif %}
+      {% endwith %}
+      {% endif %}
+      {% endwith %}
+
+      {% with rows=job.physical_standard_table.all %}
+      {% if rows %}
+      <section class="mb-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-xl font-bold">Physical Standard Test</h2>
+        <div class="overflow-hidden rounded-lg border border-slate-200">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-100 text-left text-xs font-bold uppercase text-slate-600">
+              <tr>
+                <th class="px-4 py-3">Category</th>
+                <th class="px-4 py-3">Height</th>
+                <th class="px-4 py-3">Chest</th>
+                <th class="px-4 py-3">Weight</th>
+                <th class="px-4 py-3">Run Distance</th>
+                <th class="px-4 py-3">Run Time</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 bg-white">
+              {% for row in rows %}
+              <tr>
+                <td class="px-4 py-3 font-semibold">{{ row.category|default:"-" }}</td>
+                <td class="px-4 py-3">{{ row.height|default:"-" }}</td>
+                <td class="px-4 py-3">{{ row.chest|default:"-" }}</td>
+                <td class="px-4 py-3">{{ row.weight|default:"-" }}</td>
+                <td class="px-4 py-3">{{ row.run_distance|default:"-" }}</td>
+                <td class="px-4 py-3">{{ row.run_time|default:"-" }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      {% endif %}
+      {% endwith %}
+
+      {% with rows=job.physical_efficiency_table.all %}
+      {% if rows %}
+      <section class="mb-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-xl font-bold">Physical Efficiency Test</h2>
+        <div class="grid gap-4 lg:grid-cols-2">
+          <div class="overflow-hidden rounded-xl border border-blue-100 bg-blue-50/60">
+            <div class="flex items-center gap-3 px-4 py-4">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-600 text-lg font-black text-white shadow-sm">
+                M
+              </span>
+              <h3 class="text-lg font-bold">Male Candidates</h3>
+            </div>
+            <div class="overflow-x-auto border-t border-white/70 bg-white">
+              <table class="min-w-full divide-y divide-slate-100 text-sm">
+                <thead class="bg-blue-100 text-left text-xs font-bold uppercase text-blue-900">
+                  <tr>
+                    <th class="px-4 py-3">Test Name</th>
+                    <th class="px-4 py-3">Details</th>
+                    <th class="px-4 py-3">Unit</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  {% for row in rows %}
+                  {% if row.gender|lower == "male" %}
+                  <tr>
+                    <td class="px-4 py-3 font-semibold">{{ row.test_name|default:"-" }}</td>
+                    <td class="px-4 py-3">{{ row.details|default:"-" }}</td>
+                    <td class="px-4 py-3">{{ row.unit|default:"-" }}</td>
+                  </tr>
+                  {% endif %}
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="overflow-hidden rounded-xl border border-rose-100 bg-rose-50/60">
+            <div class="flex items-center gap-3 px-4 py-4">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-rose-600 text-lg font-black text-white shadow-sm">
+                F
+              </span>
+              <h3 class="text-lg font-bold">Female Candidates</h3>
+            </div>
+            <div class="overflow-x-auto border-t border-white/70 bg-white">
+              <table class="min-w-full divide-y divide-slate-100 text-sm">
+                <thead class="bg-rose-100 text-left text-xs font-bold uppercase text-rose-900">
+                  <tr>
+                    <th class="px-4 py-3">Test Name</th>
+                    <th class="px-4 py-3">Details</th>
+                    <th class="px-4 py-3">Unit</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  {% for row in rows %}
+                  {% if row.gender|lower == "female" %}
+                  <tr>
+                    <td class="px-4 py-3 font-semibold">{{ row.test_name|default:"-" }}</td>
+                    <td class="px-4 py-3">{{ row.details|default:"-" }}</td>
+                    <td class="px-4 py-3">{{ row.unit|default:"-" }}</td>
+                  </tr>
+                  {% endif %}
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+      {% endif %}
+      {% endwith %}
+
+      {% if job.application_fee %}
+      <section class="mb-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-xl font-bold">Application Fee</h2>
+        <div class="nn-rich-content">{{ job.application_fee|safe }}</div>
+      </section>
+      {% endif %}
+
+      {% if job.age_limit %}
+      <section class="mb-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-xl font-bold">Age Limit</h2>
+        <div class="nn-rich-content">{{ job.age_limit|safe }}</div>
+      </section>
+      {% endif %}
+
+      {% if job.educational_qualification %}
+      <section class="mb-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-xl font-bold">Educational Qualification</h2>
+        <div class="nn-rich-content">{{ job.educational_qualification|safe }}</div>
+      </section>
+      {% endif %}
+
+      {% if job.how_to_apply %}
+      <section class="mb-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-xl font-bold">How To Apply</h2>
+        <div class="nn-rich-content">{{ job.how_to_apply|safe }}</div>
+      </section>
+      {% endif %}
+
+      {% if job.selection_process %}
+      <section class="mb-6 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-xl font-bold">Mode Of Selection</h2>
+        <div class="nn-rich-content">{{ job.selection_process|safe }}</div>
+      </section>
+      {% endif %}
+
+      <section class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="mb-4 text-xl font-bold">Important Links</h2>
+        <div class="grid gap-3 sm:grid-cols-3">
+          <a
+            href="{{ job.apply_link }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg bg-blue-700 px-4 text-sm font-bold text-white hover:bg-blue-800"
+          >
+            Apply Online
+          </a>
+          {% if job.short_notification %}
+          <a
+            href="{{ job.short_notification.url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200 px-4 text-sm font-bold text-slate-900 hover:border-blue-300 hover:text-blue-700"
+          >
+            Short Notification
+          </a>
+          {% endif %}
+          {% if job.notification_pdf %}
+          <a
+            href="{{ job.notification_pdf.url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200 px-4 text-sm font-bold text-slate-900 hover:border-blue-300 hover:text-blue-700"
+          >
+            Notification
+          </a>
+          {% elif job.notification_url %}
+          <a
+            href="{{ job.notification_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200 px-4 text-sm font-bold text-slate-900 hover:border-blue-300 hover:text-blue-700"
+          >
+            Notification
+          </a>
+          {% endif %}
+          {% if job.official_website %}
+          <a
+            href="{{ job.official_website }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-200 px-4 text-sm font-bold text-slate-900 hover:border-blue-300 hover:text-blue-700"
+          >
+            Official Website
+          </a>
+          {% endif %}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

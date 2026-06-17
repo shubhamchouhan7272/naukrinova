@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jobs - NaukriNova</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+  </head>
+  <body class="bg-gray-100 dark:bg-slate-900 text-gray-900 dark:text-white">
+    <div class="container mx-auto px-4 py-8">
+      <h1 class="text-3xl font-bold mb-8 text-center">
+        Available Government Jobs
+      </h1>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for job in jobs %}
+        <div
+          class="bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-3xl shadow-lg p-6 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1"
+        >
+          <div class="mb-4">
+            <h2 class="text-xl font-bold mb-2 text-gray-900 dark:text-white">
+              {{ job.title }}
+            </h2>
+            <p class="text-blue-600 dark:text-blue-400 font-medium mb-2">
+              {{ job.department }}
+            </p>
+          </div>
+          <div class="space-y-2 mb-6">
+            <div
+              class="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-300"
+            >
+              <span class="font-medium">Location:</span>
+              <span>{{ job.location }}</span>
+            </div>
+            <div
+              class="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-300"
+            >
+              <span class="font-medium">Qualification:</span>
+              <span>{{ job.qualification }}</span>
+            </div>
+            <div
+              class="flex items-center gap-2 text-sm text-gray-600 dark:text-slate-300"
+            >
+              <span class="font-medium">Last Date:</span>
+              <span
+                class="{% if job.is_ending_soon %}text-red-600 font-semibold{% endif %}"
+                >{{ job.last_date }}</span
+              >
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <a
+              href="{% url 'job_detail' job.id %}"
+              class="flex-1 h-9 flex items-center justify-center gap-2 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition text-sm"
+            >
+              View Details
+            </a>
+            <a
+              href="{{ job.apply_link }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 h-9 flex items-center justify-center gap-2 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition text-sm"
+            >
+              Apply Now
+            </a>
+          </div>
+          {% if job.notification_pdf %}
+          <a
+            href="{{ job.notification_pdf.url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full mt-2 h-9 flex items-center justify-center gap-2 bg-purple-600 text-white rounded-xl font-semibold hover:bg-purple-700 transition text-sm"
+          >
+            Download Notification
+          </a>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </body>
+</html>
